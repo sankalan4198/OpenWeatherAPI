@@ -1,0 +1,21 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="WeatherApiAutomationSuite" verbose="1">
+    <test name="WeatherTests">
+        <classes>
+            <class name="tests.CurrentWeatherTests">
+                <methods>
+                    <exclude name="testGetCurrentWeather"/>
+                    <exclude name="testGetCurrentWeatherByCoordinates"/>
+                    <exclude name="testGetCurrentWeatherInvalidApiKey"/>
+                </methods>
+            </class>
+
+            <class name="tests.ForecastWeatherTests">
+                <methods>
+                    <include name="testWeatherForecast_validCity"/>
+                    <include name="testWeatherForecast_invalidCity"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
